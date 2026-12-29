@@ -8,7 +8,7 @@ export async function GET(request: NextRequest) {
     const category = searchParams.get('category') || 'general';
     
     // Get API key from environment variable
-    const NEWS_API_KEY = process.env.NEXT_PUBLIC_NEWS_API_KEY;
+    const NEWS_API_KEY = process.env.NEWS_API_KEY;
     
     if (!NEWS_API_KEY) {
       return NextResponse.json(
