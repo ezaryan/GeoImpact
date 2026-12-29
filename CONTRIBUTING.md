@@ -5,7 +5,7 @@ Thank you for your interest in contributing to GeoImpact!
 ## Getting Started
 
 ### Prerequisites
-- Node.js 18+ or Node.js 20+
+- Node.js 22+
 - npm, yarn, or pnpm
 
 ### Installation
@@ -26,7 +26,7 @@ Thank you for your interest in contributing to GeoImpact!
    Create a `.env.local` file in the root directory:
    ```bash
    GOOGLE_API_KEY=your_google_gemini_api_key
-   NEXT_PUBLIC_NEWS_API_KEY=your_newsapi_key
+   NEWS_API_KEY=your_newsapi_key
    ```
    
    Get your API keys:

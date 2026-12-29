@@ -6,7 +6,7 @@ A modern Next.js 15 application that provides AI-powered analysis of geopolitica
 
 ### Core Features
 - **📰 News Feed**: Real-time geopolitical news from multiple sources via NewsAPI
-- **🤖 AI Analysis**: Powered by Google's Gemini 2.0 Flash for 500-word comprehensive reports
+- **🤖 AI Analysis**: Powered by Google's Gemini 3.8 Flash for 500-word comprehensive reports
 - **📱 Responsive Design**: Mobile-first design with Tailwind CSS v4
 - **🌙 Dark Mode**: Toggle between light and dark themes with localStorage persistence
 - **🎯 Smart Filtering**: 8 filter categories including real-time latest updates (24h)
@@ -30,7 +30,7 @@ A modern Next.js 15 application that provides AI-powered analysis of geopolitica
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js 18+ or Node.js 20+ (recommended)
+- Node.js 22+
 - npm, yarn, or pnpm
 - NewsAPI key ([Get free key](https://newsapi.org/register))
 - Google Gemini API key ([Get free key](https://ai.google.dev/))
@@ -53,7 +53,7 @@ A modern Next.js 15 application that provides AI-powered analysis of geopolitica
    Create a `.env.local` file in the root directory:
    ```bash
    GOOGLE_API_KEY=your_google_gemini_api_key
-   NEXT_PUBLIC_NEWS_API_KEY=your_newsapi_key
+   NEWS_API_KEY=your_newsapi_key
    ```
 
 4. **Start the development server:**
@@ -102,7 +102,7 @@ src/
 - **Error Handling**: Retry mechanism and graceful degradation
 
 ### Gemini AI Integration
-- **Model**: `gemini-2.0-flash` (Google's latest fast AI model)
+- **Model**: `gemini-3.8-flash`
 - **Analysis**: 500-word comprehensive report covering:
   - Summary and geopolitical context
   - Economic, diplomatic, and security implications for India
@@ -154,11 +154,11 @@ Filter news by topics:
 1. Click the button above or connect your GitHub repository to Vercel
 2. Add environment variables in Vercel dashboard:
    - `GOOGLE_API_KEY`
-   - `NEXT_PUBLIC_NEWS_API_KEY`
+   - `NEWS_API_KEY`
 3. Deploy automatically
 
 ### Other Platforms
-- **Netlify**: Connect repository and add environment variables
+- **Netlify**: Connect repository and add `NEWS_API_KEY`. Gemini works through Netlify AI Gateway without a key; set `GOOGLE_API_KEY` only to use your own
 - **Railway**: Deploy with built-in secrets management
 - **AWS Amplify**: Deploy with environment configuration
 
@@ -177,7 +177,7 @@ npm run lint         # Run ESLint
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS v4
 - **Components**: shadcn/ui with Radix UI
-- **AI**: Google Gemini 2.0 Flash
+- **AI**: Google Gemini 3.8 Flash
 - **News**: NewsAPI
 - **Icons**: Lucide React
 

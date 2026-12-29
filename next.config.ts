@@ -10,10 +10,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  env: {
-    GOOGLE_API_KEY: process.env.GOOGLE_API_KEY,
-    NEXT_PUBLIC_NEWS_API_KEY: process.env.NEXT_PUBLIC_NEWS_API_KEY,
-  },
 };
 
 export default nextConfig;

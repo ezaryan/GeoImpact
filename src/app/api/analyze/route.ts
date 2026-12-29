@@ -1,15 +1,6 @@
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import { GoogleGenAI } from '@google/genai';
 import { NextRequest, NextResponse } from 'next/server';
 import { AnalysisResult } from '@/types';
-
-// Initialize Gemini AI with environment variable only
-const apiKey = process.env.GOOGLE_API_KEY;
-
-if (!apiKey) {
-  throw new Error('GOOGLE_API_KEY environment variable is not set');
-}
-
-const genAI = new GoogleGenerativeAI(apiKey);
 
 export async function POST(request: NextRequest) {
   try {
@@ -22,7 +13,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+    // Created per request, not at module load: `next build` imports this file,
+    // and credentials are only available at runtime. The SDK picks them up from
+    // the environment (Netlify AI Gateway, or your own GOOGLE_API_KEY).
+    const ai = new GoogleGenAI({});
 
     const prompt = `
 You are a geopolitical analyst specializing in India's international relations and strategic affairs. Analyze the following news article and provide a comprehensive 500-word report focusing specifically on how this development impacts India.
@@ -54,9 +48,15 @@ Focus specifically on:
 Make the analysis detailed, specific, and actionable for Indian policymakers and stakeholders. Return ONLY the JSON object, no other text.
 `;
 
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const text = response.text();
+    const response = await ai.models.generateContent({
+      model: 'gemini-3.8-flash',
+      contents: prompt,
+    });
+    const text = response.text;
+
+    if (!text) {
+      throw new Error('Gemini returned an empty response');
+    }
     
     console.log('Raw AI response:', text.substring(0, 200) + '...');
 
