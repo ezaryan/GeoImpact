@@ -10,6 +10,7 @@ if (!apiKey) {
 }
 
 const genAI = new GoogleGenerativeAI(apiKey);
+const modelName = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
 
 export async function POST(request: NextRequest) {
   try {
@@ -22,7 +23,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+    const model = genAI.getGenerativeModel({ model: modelName });
 
     const prompt = `
 You are a geopolitical analyst specializing in India's international relations and strategic affairs. Analyze the following news article and provide a comprehensive 500-word report focusing specifically on how this development impacts India.

@@ -6,7 +6,7 @@ A modern Next.js 15 application that provides AI-powered analysis of geopolitica
 
 ### Core Features
 - **📰 News Feed**: Real-time geopolitical news from multiple sources via NewsAPI
-- **🤖 AI Analysis**: Powered by Google's Gemini 2.0 Flash for 500-word comprehensive reports
+- **🤖 AI Analysis**: Powered by Google's Gemini Flash for 500-word comprehensive reports
 - **📱 Responsive Design**: Mobile-first design with Tailwind CSS v4
 - **🌙 Dark Mode**: Toggle between light and dark themes with localStorage persistence
 - **🎯 Smart Filtering**: 17 topic filters, including India-Bangladesh, India-Pakistan, South Asia, Indo-Pacific, Middle East, Russia-Ukraine, climate, energy, and technology
@@ -40,7 +40,7 @@ A modern Next.js 15 application that provides AI-powered analysis of geopolitica
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/01phanto/GeoImpact.git
+   git clone https://github.com/ezaryan/GeoImpact.git
    cd GeoImpact
    ```
 
@@ -103,7 +103,7 @@ src/
 - **Error Handling**: Retry mechanism and graceful degradation
 
 ### Gemini AI Integration
-- **Model**: `gemini-2.0-flash` (Google's latest fast AI model)
+- **Model**: `gemini-3.8-flash` by default (override with `GEMINI_MODEL` in `.env`)
 - **Analysis**: 500-word comprehensive report covering:
   - Summary and geopolitical context
   - Economic, diplomatic, and security implications for India
@@ -158,7 +158,7 @@ Filter news by topics:
 
 ### Vercel (Recommended)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/01phanto/GeoImpact)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/ezaryan/GeoImpact)
 
 1. Click the button above or connect your GitHub repository to Vercel
 2. Add environment variables in Vercel dashboard:
