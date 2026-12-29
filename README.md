@@ -9,7 +9,8 @@ A modern Next.js 15 application that provides AI-powered analysis of geopolitica
 - **🤖 AI Analysis**: Powered by Google's Gemini 2.0 Flash for 500-word comprehensive reports
 - **📱 Responsive Design**: Mobile-first design with Tailwind CSS v4
 - **🌙 Dark Mode**: Toggle between light and dark themes with localStorage persistence
-- **🎯 Smart Filtering**: 8 filter categories including real-time latest updates (24h)
+- **🎯 Smart Filtering**: 17 topic filters, including India-Bangladesh, India-Pakistan, South Asia, Indo-Pacific, Middle East, Russia-Ukraine, climate, energy, and technology
+- **⚡ Recent Events**: Combines India, global, and world-headline sources, prioritizing stories from the last 7 days
 - **🔄 Fallback System**: Graceful degradation with sample data when API is unavailable
 
 ### Analysis Features
@@ -137,13 +138,21 @@ Built with **shadcn/ui** components:
 
 Filter news by topics:
 - **All News**: Complete feed
+- **India-Bangladesh**: Bilateral relations, trade, border, and regional developments
+- **India-Pakistan**: Bilateral relations, security, Kashmir, and diplomatic developments
 - **India-China**: Bilateral relations and border developments
 - **India-USA**: Strategic partnership and defense cooperation
+- **South Asia**: Developments involving India's neighboring countries
+- **Indo-Pacific**: Regional security, QUAD, ASEAN, and maritime affairs
+- **Middle East**: Conflicts, diplomacy, energy, and Red Sea developments
+- **Russia-Ukraine**: War, sanctions, NATO, and wider strategic effects
 - **Global Conflicts**: International tensions and their India impact
 - **Economic**: Trade, investment, and economic implications
+- **Climate & Energy**: Climate diplomacy, oil, gas, renewables, and energy security
+- **Technology**: AI, semiconductors, cyber, and technology geopolitics
 - **Security & Defense**: Military and strategic developments
 - **Diplomatic**: Foreign policy and international relations
-- **Latest Updates**: News from the last 24 hours
+- **Latest 7 Days**: News published within the last seven days
 
 ## 🚀 Deployment
 

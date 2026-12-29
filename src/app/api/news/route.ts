@@ -3,8 +3,20 @@ import { NextRequest, NextResponse } from 'next/server';
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
-    const query = searchParams.get('q') || 'geopolitics';
-    const country = searchParams.get('country') || 'in';
+    const query = searchParams.get('q') || [
+      'geopolitics',
+      'India Bangladesh',
+      'India Pakistan',
+      'India China',
+      'India United States',
+      'South Asia',
+      'Indo-Pacific',
+      'Middle East',
+      'Russia Ukraine',
+      'trade',
+      'defense',
+      'climate diplomacy',
+    ].join(' OR ');
     const category = searchParams.get('category') || 'general';
     
     // Get API key from environment variable
@@ -12,18 +24,28 @@ export async function GET(request: NextRequest) {
     
     if (!NEWS_API_KEY) {
       return NextResponse.json(
-        { error: 'News API key is not configured' },
+        {
+          error: 'News API key is not configured',
+          details: 'Add NEXT_PUBLIC_NEWS_API_KEY to .env.local and restart the dev server.',
+        },
         { status: 500 }
       );
     }
     
     // Try multiple endpoints for comprehensive news coverage
+    const recentDate = new Date();
+    recentDate.setDate(recentDate.getDate() - 7);
+    const from = recentDate.toISOString();
+
     const endpoints = [
-      // India-specific geopolitical news
-      `https://newsapi.org/v2/top-headlines?country=${country}&q=${query}&apiKey=${NEWS_API_KEY}`,
+      // India-specific stories. Searching for India is more reliable than using
+      // country=in, which can return no results for some NewsAPI plans/sources.
+      `https://newsapi.org/v2/everything?q=${encodeURIComponent('India OR Indian')}&from=${encodeURIComponent(from)}&sortBy=publishedAt&language=en&pageSize=30&apiKey=${NEWS_API_KEY}`,
+      // South Asia and bilateral relations
+      `https://newsapi.org/v2/everything?q=${encodeURIComponent('Bangladesh OR Pakistan OR China OR Nepal OR "Sri Lanka"')}&from=${encodeURIComponent(from)}&sortBy=publishedAt&language=en&pageSize=30&apiKey=${NEWS_API_KEY}`,
       // Global geopolitical news
-      `https://newsapi.org/v2/everything?q=${query}&sortBy=publishedAt&language=en&pageSize=20&apiKey=${NEWS_API_KEY}`,
-      // World news with geopolitical focus
+      `https://newsapi.org/v2/everything?q=${encodeURIComponent(query)}&from=${encodeURIComponent(from)}&sortBy=publishedAt&language=en&pageSize=50&apiKey=${NEWS_API_KEY}`,
+      // World headlines as a general fallback
       `https://newsapi.org/v2/top-headlines?category=${category}&language=en&pageSize=15&apiKey=${NEWS_API_KEY}`,
     ];
     
@@ -33,6 +55,7 @@ export async function GET(request: NextRequest) {
     for (const endpoint of endpoints) {
       try {
         const response = await fetch(endpoint, {
+          cache: 'no-store',
           headers: {
             'User-Agent': 'GeoImpact/1.0',
           },
@@ -110,8 +133,8 @@ export async function GET(request: NextRequest) {
       new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
     );
     
-    // Limit to top 20 articles
-    const finalArticles = enhancedArticles.slice(0, 20);
+    // Limit to the most recent 30 articles after combining all sources.
+    const finalArticles = enhancedArticles.slice(0, 30);
     
     return NextResponse.json({
       articles: finalArticles,

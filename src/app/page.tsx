@@ -11,13 +11,21 @@ import NewsCard from '@/components/NewsCard';
 
 const FILTERS = [
   { id: 'all', label: 'All News' },
+  { id: 'india-bangladesh', label: 'India-Bangladesh' },
+  { id: 'india-pakistan', label: 'India-Pakistan' },
   { id: 'india-china', label: 'India-China' },
   { id: 'india-usa', label: 'India-USA' },
+  { id: 'south-asia', label: 'South Asia' },
+  { id: 'indo-pacific', label: 'Indo-Pacific' },
+  { id: 'middle-east', label: 'Middle East' },
+  { id: 'russia-ukraine', label: 'Russia-Ukraine' },
   { id: 'global-conflicts', label: 'Global Conflicts' },
   { id: 'economic', label: 'Economic' },
+  { id: 'climate-energy', label: 'Climate & Energy' },
+  { id: 'technology', label: 'Technology' },
   { id: 'security', label: 'Security & Defense' },
   { id: 'diplomatic', label: 'Diplomatic' },
-  { id: 'latest', label: 'Latest Updates' },
+  { id: 'latest', label: 'Latest 7 Days' },
 ];
 
 export default function HomePage() {
@@ -32,11 +40,13 @@ export default function HomePage() {
     setError(null);
     
     try {
-      const response = await fetch('/api/news?country=in&q=geopolitics');
+      const response = await fetch('/api/news?country=in', { cache: 'no-store' });
       
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.details || 'Failed to fetch news');
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(
+          errorData.details || errorData.error || 'Failed to fetch news'
+        );
       }
       
       const data = await response.json();
@@ -142,24 +152,44 @@ export default function HomePage() {
     const text = `${title} ${description} ${content}`;
     
     switch (activeFilter) {
+      case 'india-bangladesh':
+        return text.includes('bangladesh') || text.includes('dhaka');
+      case 'india-pakistan':
+        return text.includes('pakistan') || text.includes('islamabad') || text.includes('kashmir');
       case 'india-china':
         return text.includes('china') || text.includes('chinese');
       case 'india-usa':
         return text.includes('usa') || text.includes('america') || text.includes('united states');
+      case 'south-asia':
+        return ['bangladesh', 'pakistan', 'nepal', 'sri lanka', 'bhutan', 'maldives', 'afghanistan', 'south asia']
+          .some(keyword => text.includes(keyword));
+      case 'indo-pacific':
+        return text.includes('indo-pacific') || text.includes('indo pacific') || text.includes('quad') || text.includes('asean');
+      case 'middle-east':
+        return ['middle east', 'gaza', 'israel', 'iran', 'syria', 'lebanon', 'yemen', 'red sea', 'saudi arabia']
+          .some(keyword => text.includes(keyword));
+      case 'russia-ukraine':
+        return text.includes('russia') || text.includes('ukraine') || text.includes('nato');
       case 'global-conflicts':
         return text.includes('conflict') || text.includes('war') || text.includes('tension') || text.includes('crisis');
       case 'economic':
         return text.includes('economic') || text.includes('trade') || text.includes('economy') || text.includes('financial');
+      case 'climate-energy':
+        return ['climate', 'energy', 'oil', 'gas', 'renewable', 'carbon', 'cop30']
+          .some(keyword => text.includes(keyword));
+      case 'technology':
+        return ['technology', 'tech', 'semiconductor', 'chip', 'ai ', 'artificial intelligence', 'cyber']
+          .some(keyword => text.includes(keyword));
       case 'security':
         return text.includes('security') || text.includes('defense') || text.includes('military') || text.includes('strategic');
       case 'diplomatic':
         return text.includes('diplomatic') || text.includes('foreign') || text.includes('relations') || text.includes('partnership');
       case 'latest':
-        // Show articles from last 24 hours
+        // Show articles from the last 7 days
         const articleDate = new Date(article.publishedAt);
         const now = new Date();
         const hoursDiff = (now.getTime() - articleDate.getTime()) / (1000 * 60 * 60);
-        return hoursDiff <= 24;
+        return hoursDiff >= 0 && hoursDiff <= 24 * 7;
       default:
         return true;
     }
